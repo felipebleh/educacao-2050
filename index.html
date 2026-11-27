@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor 2041 — A Escola do Futuro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">TUTOR <strong>2041</strong></span>
+      <span class="brand-tag">Exposição Interativa</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-voice-settings" class="icon-pill" title="Escolher voz do navegador" aria-label="Configurar voz">
+        🎙️ <span id="active-voice-label">Voz Natural</span>
+      </button>
+      <button id="btn-reset-top" class="icon-pill icon-pill-ghost hidden" title="Reiniciar para novo visitante">
+        🔄 Novo Visitante
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Progress bar (visible on steps 1-4) -->
+    <div id="progress-wrap" class="progress-wrap hidden" aria-hidden="true">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 25%"></div>
+      </div>
+      <span id="progress-text" class="progress-text">Passo 1 de 4</span>
+    </div>
+
+    <!-- SCREEN 0: ATTRACT / WELCOME -->
+    <section id="screen-welcome" class="screen active">
+      <div class="welcome-grid">
+        <div class="welcome-copy">
+          <div class="eyebrow">Inspirado em AI 2041 • Educação do Futuro</div>
+          <h1>Conheça o seu <span class="gradient-text">Tutor Virtual</span> em 30 segundos</h1>
+          <p class="lead">
+            E se cada estudante tivesse um professor personalizado que entende suas dificuldades,
+            fala a sua língua e explica do jeito que faz sentido pra você?
+          </p>
+          <div class="welcome-cta">
+            <button id="btn-start" class="btn-primary btn-xl">
+              Criar Meu Tutor Agora →
+            </button>
+            <span class="hint-text">⚡ Sem cadastro • 4 toques rápidos • Com voz humana</span>
+          </div>
+        </div>
+        <div class="welcome-preview">
+          <div id="welcome-avatar-mount" class="avatar-preview-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: NAME -->
+    <section id="screen-name" class="screen">
+      <div class="step-card">
+        <span class="step-kicker">1 / 4 • Vamos nos conhecer</span>
+        <h2>Como o seu tutor pode te chamar?</h2>
+        <p class="step-sub">Só o primeiro nome ou apelido — ele vai falar diretamente com você.</p>
+
+        <form id="form-name" class="name-form">
+          <input
+            id="input-name"
+            type="text"
+            maxlength="24"
+            placeholder="Digite seu nome..."
+            autocomplete="off"
+          />
+          <div class="step-actions">
+            <button type="submit" class="btn-primary btn-lg">Continuar →</button>
+            <button type="button" id="btn-skip-name" class="btn-ghost">Pular (usar "Visitante")</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: SUBJECT / GAP -->
+    <section id="screen-subject" class="screen">
+      <div class="step-card step-card-wide">
+        <span class="step-kicker">2 / 4 • Mapeando a defasagem</span>
+        <h2>Qual assunto você quer destravar hoje?</h2>
+        <p class="step-sub">Escolha um tema que muita gente trava na escola:</p>
+
+        <div id="subject-grid" class="choice-grid"></div>
+
+        <div class="step-footer">
+          <button type="button" class="btn-ghost btn-back" data-back="screen-name">← Voltar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: PERSONALITY -->
+    <section id="screen-personality" class="screen">
+      <div class="step-card step-card-wide">
+        <span class="step-kicker">3 / 4 • Personalidade & Visual</span>
+        <h2>Que estilo de professor combina mais com você?</h2>
+        <p class="step-sub">Isso define o jeito de falar, o ritmo e o visual em SVG do seu tutor:</p>
+
+        <div id="personality-grid" class="choice-grid"></div>
+
+        <div class="step-footer">
+          <button type="button" class="btn-ghost btn-back" data-back="screen-subject">← Voltar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: ANALOGY / INTEREST -->
+    <section id="screen-interest" class="screen">
+      <div class="step-card step-card-wide">
+        <span class="step-kicker">4 / 4 • Último toque!</span>
+        <h2>Qual universo você curte mais?</h2>
+        <p class="step-sub">Seu tutor vai usar exemplos desse tema pra explicar a matéria:</p>
+
+        <div id="interest-grid" class="choice-grid"></div>
+
+        <div class="step-footer">
+          <button type="button" class="btn-ghost btn-back" data-back="screen-personality">← Voltar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: ASSEMBLING LOADING -->
+    <section id="screen-loading" class="screen">
+      <div class="loading-box">
+        <div class="loader-ring"></div>
+        <h2 id="loading-title">Montando seu Tutor 2041...</h2>
+        <p id="loading-sub" class="step-sub">Calibrando personalidade, visual em SVG e voz humana</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: TUTOR STAGE -->
+    <section id="screen-stage" class="screen">
+      <div class="stage-layout">
+        <!-- Left: Avatar + Live SVG Customization -->
+        <div class="stage-avatar-col">
+          <div class="tutor-card" id="tutor-card">
+            <div class="tutor-badge-row">
+              <span id="tutor-role-badge" class="badge">Tutor Personalizado</span>
+              <span id="speaking-indicator" class="speaking-pill hidden">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                Falando...
+              </span>
+            </div>
+
+            <div id="stage-avatar-mount" class="stage-avatar-mount"></div>
+
+            <div class="tutor-identity">
+              <h3 id="tutor-name-display">Prof. Nova</h3>
+              <p id="tutor-meta-display">Filosofia • Estilo Filósofo Pop</p>
+            </div>
+
+            <!-- Live SVG quick customization -->
+            <div class="svg-customizer">
+              <span class="customizer-label">Personalizar SVG ao vivo:</span>
+              <div class="customizer-controls">
+                <button id="btn-cycle-color" class="chip-btn" type="button">🎨 Cor</button>
+                <button id="btn-cycle-accessory" class="chip-btn" type="button">🕶️ Acessório</button>
+                <button id="btn-cycle-hair" class="chip-btn" type="button">💇 Visual</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Subtitles + Audio Controls + Mini-Challenge -->
+        <div class="stage-content-col">
+          <div class="speech-box">
+            <div class="speech-header">
+              <span class="speech-label">💬 Explicação personalizada (com voz)</span>
+              <div class="audio-controls">
+                <button id="btn-replay" class="chip-btn chip-primary" type="button">🔊 Ouvir de novo</button>
+                <button id="btn-stop-audio" class="chip-btn" type="button">⏹ Parar</button>
+              </div>
+            </div>
+            <p id="subtitle-text" class="subtitle-text"></p>
+          </div>
+
+          <div id="challenge-box" class="challenge-box">
+            <div class="challenge-header">
+              <span class="challenge-kicker">⚡ Mini-Desafio Interativo</span>
+              <h3 id="challenge-question">Pergunta rápida</h3>
+            </div>
+            <div id="challenge-options" class="challenge-options"></div>
+            <div id="challenge-feedback" class="challenge-feedback hidden"></div>
+          </div>
+
+          <div class="stage-bottom-bar">
+            <button id="btn-try-another" class="btn-secondary" type="button">
+              ✨ Mudar Matéria / Estilo
+            </button>
+            <button id="btn-new-visitor" class="btn-primary" type="button">
+              🔄 Novo Visitante
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Voice Picker Modal (for exhibition operator) -->
+  <div id="voice-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="voice-modal-title">
+    <div class="modal-backdrop" id="voice-modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="voice-modal-title">🎙️ Configurar Voz Humana</h3>
+        <button id="btn-close-modal" class="btn-ghost" type="button">✕</button>
+      </div>
+      <p class="modal-tip">
+        <strong>Dica para exposição:</strong> abra este site no <strong>Microsoft Edge</strong> com internet para liberar gratuitamente as vozes neurais naturais em português (<em>Francisca</em>, <em>Antonio</em>, <em>Thalita</em>).
+      </p>
+      <label class="field-label" for="voice-select">Voz ativa no navegador:</label>
+      <select id="voice-select" class="voice-select"></select>
+      <div class="modal-actions">
+        <button id="btn-test-voice" class="btn-secondary" type="button">🔊 Testar Voz</button>
+        <button id="btn-save-voice" class="btn-primary" type="button">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="svg-avatar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
